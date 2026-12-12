@@ -98,12 +98,12 @@ of quantum particles, interference, etc., and as a result, can search large spac
 Using them, factorizing an integer becomes possible.
 
 To put it very vaguely, because I myself can't understand it in details,
-wrong answers work like noise in qbits and cancel out each other's amplitude,
+wrong answers work like noise in qubits and cancel out each other's amplitude,
 while the correct answers reinforce each other and add up. Of course, this
 explanation is very vague, so let's find a better explanation together
 in the rest of this article.
 
-# The Shor's Algorithm
+# Shor's Algorithm
 
 Let's commence our journey using the most famous problem in cryptography:
 Given a composite integer \(N\), can we find a nontrivial prime factor of it?
@@ -120,7 +120,7 @@ for i in range(2, sqrt(N) + 1):
 ```
 
 However, the input size is \(b = \lceil \log_2{N} \rceil\), the number
-of bits \(N\) uses. We should try \(2^{\frac{b}{2}}\) dibisibility
+of bits \(N\) uses. We should try \(2^{\frac{b}{2}}\) divisibility
 tests to find a single factor, and the run time doubles with each bit added.
 
 ## Classical Formulation
@@ -137,7 +137,7 @@ $$
 f(x) = a^x \mod N
 $$
 
-Since the function has at most \(N\) outputs, due to the piegon hole theorem,
+Since the function has at most \(N\) outputs, due to the pigeonhole principle,
 it will finally repeat itself somewhere. That is where the name "Rho" in Pollard's
 rho come from.
 
@@ -161,20 +161,24 @@ $$
 a^r - 1 \equiv 0 \rightarrow (a^{r / 2} - 1)(a^{r/2} + 1) \equiv 0 \mod N
 $$
 
-Thus either \(\text{gcd}(N, a^{r / 2} - 1) \neq 0\) or \(\text{gcd}(N, a^{r / 2} + 1) \neq 0\),
+Thus either \(\text{gcd}(N, a^{r / 2} - 1) \neq 1\) or \(\text{gcd}(N, a^{r / 2} + 1) \neq 1\),
 we have found at least one non-trivial factor.
+
+> [!WARNING]
+> If \(a^{r/2} \equiv -1 \mod N\), then \(a^{r/2} + 1 = kN\), we haven't found anything useful, just rerun
+> with a new \(a\).
 
 ## The Quantum Trick!
 
 This is where it gets hard. I suggest studying [quantum superposition](https://en.wikipedia.org/wiki/Quantum_superposition),
 [quantum interference](https://en.wikipedia.org/wiki/Wave_interference#Quantum_interference)
-and [entaglement](https://en.wikipedia.org/wiki/Quantum_entanglement)
+and [entanglement](https://en.wikipedia.org/wiki/Quantum_entanglement)
 beforehand.
 
 ### The Quantum Notation
 
 Since I am a CSE student, I am naturally familiar with linear algebra, but not
-the bra-ket notation the physicist use. Thus, I explain it for you too:
+the bra-ket notation physicists use. Thus, I explain it for you too:
 
 The "ket" symbol:
 
@@ -188,7 +192,7 @@ $$
 $$
 
 Where \(\alpha\) and \(\beta\) are complex numbers called "probability amplitude".
-We use complex numbers to take account for interference, the phase of each demonstrates
+We use complex numbers to account for interference, the phase of each demonstrates
 the phase of its wave function.
 
 And, finally, when we collapse a state by observation, the probability of getting a 0 is:
@@ -202,7 +206,7 @@ and hence \(|\alpha|^2 + |\beta|^2 = 1\). This is called [Born Rule](https://en.
 
 Now that we can represent the state of a single quantum bit,
 let's represent a quantum register. Let's say our register \(x\) has
-\(m\) qbits. We represent that register using a complex vector of
+\(m\) qubits. We represent that register using a complex vector of
 size \(2^m\). The \(i\)th index represents the probability amplitude
 for \(x\) collapsing to \(i\).
 
@@ -239,10 +243,10 @@ It's pretty much intuitive. If you want a 00, both bits must collapse to 0. They
 
 ### The Algorithm
 
-The Shor's algorithm uses 2 registers;
+Shor's algorithm uses 2 registers;
 
 1. Register 1: A \(m\)-bit register used for superposition of all possible \(x\)
-   until we are sure there's a repetition (e.g. \(2^m \ge N\) is more than enough).
+   until we are sure there's a repetition (e.g. \(2^m \ge N\) is more than enough, but doesn't have enough resolution for QFT).
 
 2. Register 2: Another \(n\)-bit register, \(n\) is sufficient for representing \(N\).
 
@@ -261,7 +265,7 @@ $$
 (The two consecutive kets are the tensor product mentioned earlier, and
 \(0_n\) is a 0 of \(n\) bits, from the second register).
 
-Then, using quantum entaglement and the black magic physicists brought to us,
+Then, using quantum entanglement and the black magic physicists brought to us,
 a quantum circuit can now compute the result of all possible values for us:
 
 $$
@@ -272,7 +276,7 @@ That means, if we observe each of the two registers, the other one collapses
 to the corresponding value. Observe the first one and you'll get a random
 draw plus its result, or pick the second, you'll get a random result, AND!!!!:
 **all the possible \(x\)'s that generate that result**
-.They're fused to work correctly.
+They're fused to work correctly.
 
 That is the important part, since if you collapse register 1, you'll get
 only one value, but if you collapse the second one, you get all possible
@@ -283,7 +287,7 @@ We can use that information to find the period \(r\), since the state is
 now a superposition of all the possible values that make that result:
 
 $$
-\psi = \frac{1}{T} (\ket{x_0} + \ket{x_0 + r} + \ket{x_0 + 2r} + ... + \ket{x_0 + (T - 1)r})
+\psi = \frac{1}{\sqrt{T}} (\ket{x_0} + \ket{x_0 + r} + \ket{x_0 + 2r} + ... + \ket{x_0 + (T - 1)r})
 $$
 
 Here, \(T\) is the number of valid \(x\)s.
@@ -329,7 +333,7 @@ the algorithm even with a single \(a\) to ensure we've found the correct
 # Finally, Is Bitcoin Cracked Yet?
 
 TL;DR no. But the details belong to another post about ECC. For now, just know
-that the equipment is not an ordinary thing you'd buy, there hasn't been
+that the equipment is not an ordinary thing you'd buy, there haven't been
 any quantum computers capable of doing this yet! And the vision is not
 very promising either. It's a possibility though. And, we can always
 swap algorithms for post-quantum versions...

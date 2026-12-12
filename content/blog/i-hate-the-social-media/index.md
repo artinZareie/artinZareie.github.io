@@ -1,6 +1,6 @@
 ---
 date: "2026-11-23T21:00:30+03:30"
-draft: false
+draft: true
 title: "I Hate the Social Media"
 
 hero: "/img/background.svg"

@@ -245,7 +245,7 @@ Let's say we get some point \(P = c_0G\) from collapsing register 3.
 The superposition is now:
 
 $$
-\ket{\psi} = \frac{1}{\sqrt{n}} \sum_{v = 0}^{2 ^ n - 1}\ket{(c_0 - vd) \mod n}\ket{v}\ket{P}
+\ket{\psi} = \frac{1}{\sqrt{n}} \sum_{v = 0}^{n - 1}\ket{(c_0 - vd) \mod n}\ket{v}\ket{P}
 $$
 
 You can figure out the rest if you understood the idea of the first post. I'll leave it to you.

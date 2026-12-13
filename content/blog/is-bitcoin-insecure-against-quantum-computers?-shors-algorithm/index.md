@@ -138,7 +138,7 @@ f(x) = a^x \mod N
 $$
 
 Since the function has at most \(N\) outputs, due to the pigeonhole principle,
-it will finally repeat itself somewhere. That is where the name "Rho" in Pollard's
+it will eventually repeat itself somewhere. That is where the name "Rho" in Pollard's
 rho come from.
 
 ![Rho](rho.webp)

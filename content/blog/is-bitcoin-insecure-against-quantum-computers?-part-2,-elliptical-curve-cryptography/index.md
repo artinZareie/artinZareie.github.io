@@ -131,7 +131,7 @@ Stop and think. What's the easiest way to find \(d\)?
 Simply, iterate until you get the right answer:
 
 ```python
-for i in range(1, 1e10):
+for d in range(1, 1e10):
     if d * G == Q:
         print("Found d!")
         break
@@ -155,7 +155,7 @@ $$
 That means:
 
 $$
-(a + bd)G = (c + ed)Q \newline a + bd \equiv c + ed \mod n
+(a + bd)G = (c + ed)G \newline a + bd \equiv c + ed \mod n
 $$
 
 After rearrangement:
@@ -192,7 +192,7 @@ We shall be using Shor's algorithm again!
 We again exploit the periodicity of the a function:
 
 $$
-f(u, v) = uG + vQ = (u + vd)Q
+f(u, v) = uG + vQ = (u + vd)G
 $$
 
 Given \(u, v \in \{0, 1, ..., n - 1\}\). This function is periodic. It repeats itself in some direction.
@@ -208,7 +208,7 @@ $$
 \Delta u + \Delta vd \equiv 0 \mod n \rightarrow \Delta u \equiv -d\Delta v \mod n
 $$
 
-That given, if we set \(v = 1\), the smallest nonzero value possible,
+That given, if we set \(\Delta v = 1\), the smallest nonzero value possible,
 every non-changing shift in the \((u, v)\) vector is an integer multiple of \(\omega = (-d, 1)\).
 
 And the converse is also true. Every shift along that vector doesn't change the resulting \(X\).
@@ -217,7 +217,7 @@ Thence, if we either find \(\omega\) or a collision can give us the private key.
 ### Registers
 
 We use three different qubit sets (registers). The first one holds u (register 1),
-the second one holds v (register 2), and the third one holds \((x_K, y_X)\) (register 3),
+the second one holds v (register 2), and the third one holds \((x_X, y_X)\) (register 3),
 all initialized to \(\ket{0}\).
 
 ### Workflow \& Wave Functions
@@ -245,7 +245,7 @@ Let's say we get some point \(P = c_0G\) from collapsing register 3.
 The superposition is now:
 
 $$
-\ket{\psi} = \frac{1}{\sqrt{n}} \sum_{v = 0}^{2 ^ m - 1}\ket{(c_0 - vd) \mod n}\ket{v}\ket{P}
+\ket{\psi} = \frac{1}{\sqrt{n}} \sum_{v = 0}^{2 ^ n - 1}\ket{(c_0 - vd) \mod n}\ket{v}\ket{P}
 $$
 
 You can figure out the rest if you understood the idea of the first post. I'll leave it to you.

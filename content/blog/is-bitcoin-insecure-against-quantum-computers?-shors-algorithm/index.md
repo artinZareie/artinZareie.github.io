@@ -125,7 +125,7 @@ tests to find a single factor, and the run time doubles with each bit added.
 
 ## Classical Formulation
 
-Another approach is to reformulate the problem and use Pollard's rho
+Another approach is to reformulate the problem and use a method very similar to Pollard's rho
 method, i.e., use a periodic function that repeats itself and exploit
 it to find a factor.
 

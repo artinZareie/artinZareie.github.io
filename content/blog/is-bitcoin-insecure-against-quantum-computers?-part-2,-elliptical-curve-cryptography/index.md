@@ -254,6 +254,6 @@ You can figure out the rest if you understood the idea of the first post. I'll l
 
 So, after all of this, I should say that, all of the thing I said is just theory and nothing
 has been cracked yet. Actually, we might be years behind creating a quantum computer capable of
-performing the discussed algorithms. Don't worry. Buy your Bitcon. And, funny enough, this is
+performing the discussed algorithms. Don't worry. Buy your Bitcoin. And, funny enough, this is
 ECC's vulnerability, not Bitcoin's. If it is cracked someday, you'll have many many bigger problems
 than "my Bitcoin is stolen"! Go buy your Bitcoin. You can swap Bitcoin and your wallet's algorithm.

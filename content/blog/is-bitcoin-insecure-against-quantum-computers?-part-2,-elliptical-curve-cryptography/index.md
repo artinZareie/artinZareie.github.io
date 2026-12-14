@@ -189,7 +189,7 @@ We shall be using Shor's algorithm again!
 
 ## Shor's Algorithm For Finding \(d\)
 
-We again exploit the periodicity of the a function:
+We again exploit the periodicity of a function:
 
 $$
 f(u, v) = uG + vQ = (u + vd)G

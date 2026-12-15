@@ -6,6 +6,7 @@ buildDrafts = false
 buildFuture = false
 enableEmoji = true
 googleAnalytics = ""
+baseURL = "https://artinzareie.github.io/"
 
 [pagination]
 pagerSize = 100

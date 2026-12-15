@@ -4,7 +4,7 @@ draft: false
 title: "Is Bitcoin Insecure Against Quantum Computers? Part 2, Elliptic Curve Cryptography"
 
 tags: ["Elliptic Curve Cryptography", "Cryptography", "Quantum Computers", "Pollard Rho", "Shor Algorithm"]
-description: "How can quantum computers break the algorithm behind Bitcoin's cryptography? What algorithm do they use for this purpose?"
+summary: "How can quantum computers break the algorithm behind Bitcoin's cryptography? What algorithm do they use for this purpose?"
 ---
 
 {{< katex >}}

@@ -4,7 +4,7 @@ draft: false
 title: "Is Bitcoin Insecure Against Quantum Computers? - Part 1—BQP Complexity"
 
 tags: ["Integer Factoring", "Cryptography", "Quantum Computers", "Shor Algorithm"]
-description: "How can quantum computers factor a number into its prime factors?"
+summary: "How can quantum computers factor a number into its prime factors?"
 
 math: true
 ---

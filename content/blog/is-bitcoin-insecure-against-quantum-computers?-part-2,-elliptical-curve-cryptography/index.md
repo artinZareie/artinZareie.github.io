@@ -9,14 +9,14 @@ summary: "How can quantum computers break the algorithm behind Bitcoin's cryptog
 
 {{< katex >}}
 
-# What is ECC?
+## What is ECC?
 
 In the [last post](https://artinzareie.github.io/blog/is-bitcoin-insecure-against-quantum-computers-shors-algorithm/)
 , I talked about how Quantum Computers might be able to break integer factoring and make RSA insecure. However,
 as many of you might already know, current Bitcoin does not rely on integer factoring; it uses an abelian group
 called [**elliptic curve**](https://en.wikipedia.org/wiki/Elliptic-curve_cryptography) instead.
 
-## What is an Elliptic Curve?
+### What is an Elliptic Curve?
 
 An Elliptic Curve is any curve in form of:
 
@@ -36,7 +36,7 @@ we can check \(4a^3 + 27b^2 \neq 0\).
 We'd like to form an [abelian group](https://en.wikipedia.org/wiki/Abelian_group) using this curve. How,
 you might ask? First, we shall define addition:
 
-### Elliptic Curve Addition
+#### Elliptic Curve Addition
 
 Suppose that \(P = (x_P, y_P)\) and \(Q = (x_Q, y_Q)\) are two arbitrary points on the elliptic curve,
 hence satisfying the equation. We'd like to introduce \(R = P + Q\). The addition is defined as the reflection
@@ -96,7 +96,7 @@ Multiplication is also obvious. \(kP = (k-1)P + P\). This is simply a recursive 
 
 Right? Ready for jumping into the cryptographic details?
 
-### Modulo P!
+#### Modulo P!
 
 Now, we refine the curve, since we're working with integers. We should choose a large prime number \(p\),
 and we refine the formula as follow:
@@ -111,7 +111,7 @@ Also, swap division in \(m\) for modular multiplicative inverse. As simple as th
 This way, we will be working purely with integers, and will not have to deal with real number
 problems.
 
-### Multiplication is simple, division is not!
+#### Multiplication is simple, division is not!
 
 Now suppose that we have a point \(G\), an integer \(d\), and \(Q = dG\).
 Given \(d\) and \(G\), computing \(Q\) is trivial and can happen very easily. So many methods to do so.
@@ -125,11 +125,11 @@ In cryptography, \(d\) is used as the private key and \(Q\) is used as the publi
 cryptographic details aren't important here though; I just want to discuss how to obtain the private
 key using the public key.
 
-## Reversing the multiplication
+### Reversing the multiplication
 
 Stop and think. What's the easiest way to find \(d\)?
 
-### Bruteforce
+#### Bruteforce
 
 Simply, iterate until you get the right answer:
 
@@ -142,7 +142,7 @@ for d in range(1, 1e10):
 
 Stupid, huh? What if \(d\) is really large?
 
-### Pollard's Rho, Classical Computers
+#### Pollard's Rho, Classical Computers
 
 > [!NOTE]
 > First things first, since we're using integers modulo \(p\), we have finitely many points.
@@ -190,7 +190,7 @@ but that's out of the question for now.
 We're interested in knowing how can quantum computers crack it! So, let's refine our approach.
 We shall be using Shor's algorithm again!
 
-## Shor's Algorithm For Finding \(d\)
+### Shor's Algorithm For Finding \(d\)
 
 We again exploit the periodicity of a function:
 
@@ -217,13 +217,13 @@ every non-changing shift in the \((u, v)\) vector is an integer multiple of \(\o
 And the converse is also true. Every shift along that vector doesn't change the resulting \(X\).
 Thence, if we either find \(\omega\) or a collision can give us the private key.
 
-### Registers
+#### Registers
 
 We use three different qubit sets (registers). The first one holds u (register 1),
 the second one holds v (register 2), and the third one holds \((x_X, y_X)\) (register 3),
 all initialized to \(\ket{0}\).
 
-### Workflow \& Wave Functions
+#### Workflow \& Wave Functions
 
 Let's assume that \(n\) is stored in \(m\) bits.
 We initialize the first two registers to hold uniform probability over all possible numbers:

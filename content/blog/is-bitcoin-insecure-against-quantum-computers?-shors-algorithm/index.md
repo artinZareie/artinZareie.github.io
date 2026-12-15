@@ -3,7 +3,8 @@ date: "2026-12-12T16:30:13+03:30"
 draft: false
 title: "Is Bitcoin Insecure Against Quantum Computers? - Part 1—BQP Complexity"
 
-tags: ["Integer Factoring", "Cryptography", "Quantum Computers", "Shor Algorithm"]
+tags:
+  ["Integer Factoring", "Cryptography", "Quantum Computers", "Shor Algorithm"]
 summary: "How can quantum computers factor a number into its prime factors?"
 
 math: true
@@ -11,7 +12,7 @@ math: true
 
 {{< katex >}}
 
-# Why Bother?
+## Why Bother?
 
 Recently, [a warning from NSA](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/)
 resulted in a plummet in the price of Bitcoin. Why is that? And what is the problem exactly?
@@ -20,22 +21,22 @@ I got a little curious and decided to study about the cryptography system behind
 In this post, I am going to re-explain what I learned in a language I understand,
 and maybe someday someone finds it useful.
 
-# What Makes Quantum Computers Powerful?
+## What Makes Quantum Computers Powerful?
 
 First things first, one might ask: "What does make quantum computers special in cracking passwords"?
 The key lies in the probabilistic nature of quantum computers that enables them solving a certain class
 of problems. What class do you ask? Let's take a look at a summary of problem classes in CS:
 
-## Time Complexity Classes
+### Time Complexity Classes
 
-### Polynomial (P) Class
+#### Polynomial (P) Class
 
 This is the most-known class of computers, and it's the class that a **Deterministic** Turing Machine (DTM) can solve
 in polynomial time w.r.t. the input size. Modern computers can usually solve these problems efficiently.
 On the other hand, we have NP problems (stands for **Nondeterministic Polynomial**, _not_ **Not Polynomial**!!!),
 in which a non-deterministic Turing Machine (NTM) can solve in polynomial time w.r.t. input size.
 
-### Bounded-error Probabilistic Polynomial (BPP) Class
+#### Bounded-error Probabilistic Polynomial (BPP) Class
 
 This class refers to a family in which don't give the certain result, but give a result with
 some probability of being incorrect (called error), polynomial in input length.
@@ -86,7 +87,7 @@ And, here, I don't want to get into the details, long story short,
 one can use the [Hoeffding Inequality](https://en.wikipedia.org/wiki/Hoeffding%27s_inequality)
 to prove that the probability grows exponentially as \(k\) grows.
 
-### Bounded-error Quantum Polynomial (BQP) Class
+#### Bounded-error Quantum Polynomial (BQP) Class
 
 This is the class that concerns everyone; this is the class
 that makes breaking RSA and ECC possible!
@@ -106,12 +107,12 @@ while the correct answers reinforce each other and add up. Of course, this
 explanation is very vague, so let's find a better explanation together
 in the rest of this article.
 
-# Shor's Algorithm
+## Shor's Algorithm
 
 Let's commence our journey using the most famous problem in cryptography:
 Given a composite integer \(N\), can we find a nontrivial prime factor of it?
 
-## Simplest Method
+### Simplest Method
 
 What's the simplest way to find this factor? Well, it's so simple:
 
@@ -126,7 +127,7 @@ However, the input size is \(b = \lceil \log_2{N} \rceil\), the number
 of bits \(N\) uses. We should try \(2^{\frac{b}{2}}\) divisibility
 tests to find a single factor, and the run time doubles with each bit added.
 
-## Classical Formulation
+### Classical Formulation
 
 Another approach is to reformulate the problem and use a method very similar to Pollard's rho
 method, i.e., use a periodic function that repeats itself and exploit
@@ -171,14 +172,14 @@ we have found at least one non-trivial factor.
 > If \(a^{r/2} \equiv -1 \mod N\), then \(a^{r/2} + 1 = kN\), we haven't found anything useful, just rerun
 > with a new \(a\).
 
-## The Quantum Trick!
+### The Quantum Trick!
 
 This is where it gets hard. I suggest studying [quantum superposition](https://en.wikipedia.org/wiki/Quantum_superposition),
 [quantum interference](https://en.wikipedia.org/wiki/Wave_interference#Quantum_interference)
 and [entanglement](https://en.wikipedia.org/wiki/Quantum_entanglement)
 beforehand.
 
-### The Quantum Notation
+#### The Quantum Notation
 
 Since I am a CSE student, I am naturally familiar with linear algebra, but not
 the bra-ket notation physicists use. Thus, I explain it for you too:
@@ -205,7 +206,7 @@ and hence \(|\alpha|^2 + |\beta|^2 = 1\). This is called [Born Rule](https://en.
 > [!NOTE]
 > We don't need the bra symbol in this article. Oh, what an odd name...
 
-### Quantum Registers
+#### Quantum Registers
 
 Now that we can represent the state of a single quantum bit,
 let's represent a quantum register. Let's say our register \(x\) has
@@ -244,7 +245,7 @@ It's pretty much intuitive. If you want a 00, both bits must collapse to 0. They
 > I am skipping a little bit of technicalities like [Hadamard gate](https://en.wikipedia.org/wiki/Quantum_logic_gate),
 > but they might help you a lot understand the logic.
 
-### The Algorithm
+#### The Algorithm
 
 Shor's algorithm uses 2 registers;
 
@@ -295,7 +296,7 @@ $$
 
 Here, \(T\) is the number of valid \(x\)s.
 
-### Fourier Transform, Again!
+#### Fourier Transform, Again!
 
 Pretty much, anything cool involves a Fourier Transform somewhere.
 Shor's algorithm is not an exception either. What does the Fourier
@@ -333,7 +334,7 @@ uses interference not a deterministic algorithm, so we have to repeat
 the algorithm even with a single \(a\) to ensure we've found the correct
 \(a\), this is the probabilistic part I've talked about earlier.
 
-# Finally, Is Bitcoin Cracked Yet?
+## Finally, Is Bitcoin Cracked Yet?
 
 TL;DR no. But the details belong to another post about ECC. For now, just know
 that the equipment is not an ordinary thing you'd buy, there haven't been

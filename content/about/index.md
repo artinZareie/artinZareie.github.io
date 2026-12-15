@@ -1,6 +1,7 @@
 ---
 title: "About"
 hero: "Shiraz_University.jpg"
+tags: ["Artin Zarei", "Computer Science", "About Me"]
 
 date: 2026-07-02
 

@@ -2,6 +2,7 @@
 date: "2026-12-12T16:30:13+03:30"
 draft: false
 title: "Is Bitcoin Insecure Against Quantum Computers? - Part 1—BQP Complexity"
+tags: ["Integer Factoring", "Cryptography", "Quantum Computers", "Shor Algorithm"]
 
 math: true
 ---

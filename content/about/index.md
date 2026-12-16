@@ -56,3 +56,5 @@ curl -fsSLO https://artinzareie.github.io/about/index.md.sig
 
 openssl pkeyutl -verify -in index.md -pubin -inkey mldsa65_pub.pem -sigfile index.md.sig
 ```
+
+There's also a [signed certificate](https://artinzareie.github.io/mldsa65_cert.pem) you can find.

@@ -41,7 +41,7 @@ I hope you explore my website and find what I share interesting.
 
 ## Digital Signature
 
-If you concern some file is from me or not, you can use [my digital signature](https://artinzareie.github.io/mldsa65_pub.pem) with `gpg` to verify my identity. That's my digital signature. 
+If you concern some file is from me or not, you can use [my digital signature](https://artinzareie.github.io/mldsa65_pub.pem) with `openssl` to verify my identity. That's my digital signature. 
 
 I use **ML-DSA-65 (FIPS 204)** algorithm for signing, and for example, I have signed the Markdowns for
 this blog on my GitHub.

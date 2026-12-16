@@ -36,3 +36,23 @@ Other than those interests, I like:
 ----
 
 I hope you explore my website and find what I share interesting.
+
+---
+
+## Digital Signature
+
+If you concern some file is from me or not, you can use [my digital signature](https://artinzareie.github.io/mldsa65_pub.pem) with `gpg` to verify my identity. That's my digital signature. 
+
+I use **ML-DSA-65 (FIPS 204)** algorithm for signing, and for example, I have signed the Markdowns for
+this blog on my GitHub.
+
+For verification of a file, download the file along with its `.sig` file, and then you can:
+
+```bash
+curl -fsSLO https://artinzareie.github.io/mldsa65_pub.pem
+
+curl -fsSLO https://raw.githubusercontent.com/artinZareie/artinZareie.github.io/main/content/about/index.md
+curl -fsSLO https://artinzareie.github.io/about/index.md.sig
+
+openssl pkeyutl -verify -in index.md -pubin -inkey mldsa65_pub.pem -sigfile index.md.sig
+```
